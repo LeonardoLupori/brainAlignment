@@ -4,6 +4,12 @@
 clc, clearvars
 
 datasetPath = 'D:\proj_PNN-Atlas\DATASET';
+miceDataFile = [datasetPath filesep 'miceData.xlsx'];
+
+% Never overwrite an existing file, as it may contain manually added infos
+if isfile(miceDataFile)
+    error('"%s" already exists. Add new mice to it manually, or move it out of the dataset folder to generate a new one.', miceDataFile)
+end
 
 fileStruct = dir(datasetPath);
 miceArray = {};
@@ -22,7 +28,7 @@ miceT = table(mices,strings(size(mices,1),1),strings(size(mices,1),1), ...
     strings(size(mices,1),1),strings(size(mices,1),1), ...
     'VariableNames',{'mouseID', 'treatment', 'genotype','sex', 'age'});
 
-writetable(miceT, [datasetPath filesep 'miceData.xlsx'])
+writetable(miceT, miceDataFile)
 
 %% Manually fill the xlsx file
 % Add the infos in the file manually
